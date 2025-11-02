@@ -1,9 +1,10 @@
 package router
 
 import (
-	"github.com/gin-gonic/gin"
 	"realWorld/api"
 	"realWorld/middleware"
+
+	"github.com/gin-gonic/gin"
 )
 
 type UserGroup struct {
@@ -18,6 +19,10 @@ func (u *UserGroup) InitUserRouters(engine *gin.Engine) {
 		user.POST("/users/login", api.UserLoginApi)
 		//用户注册
 		user.POST("/users", api.UserRegisterApi)
+
+		// todo 新写一个获取
+
+		user.GET("/yanzhengma",api.)
 	}
 	user_auth := engine.Group("/api")
 	user_auth.Use(middleware.JwtMiddleware())

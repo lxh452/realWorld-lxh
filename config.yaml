@@ -8,7 +8,7 @@ MySQL:
  Host: 127.0.0.1
  Port: 3306
  Username: root
- Password: 20040610
+ Password: 123456
  Database: realWorld
  Charset: utf8mb4
  Config: sslmode=disable TimeZone=Asia/Shanghai

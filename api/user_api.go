@@ -4,10 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/gin-gonic/gin"
-	"github.com/go-playground/validator/v10"
-	"github.com/redis/go-redis/v9"
-	"go.uber.org/zap"
 	"realWorld/global"
 	"realWorld/middleware"
 	"realWorld/model"
@@ -16,6 +12,11 @@ import (
 	"realWorld/service"
 	"realWorld/utils"
 	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/go-playground/validator/v10"
+	"github.com/redis/go-redis/v9"
+	"go.uber.org/zap"
 )
 
 func UserLoginApi(c *gin.Context) {
@@ -30,6 +31,14 @@ func UserLoginApi(c *gin.Context) {
 	//排除postman的接口错误
 	if userReq.User.Email == "{{EMAIL}}" || userReq.User.Password == "{{PASSWORD}}" {
 		resp.FailWithMessage("传值为空", c)
+		return
+	}
+
+	cmd := global.Redis.Get(c, userReq.User.CodeId)
+	if userReq.User.yanzhengma
+
+
+	if cmd !=yanzhegma {
 		return
 	}
 	//合法性认证
@@ -63,6 +72,8 @@ func UserLoginApi(c *gin.Context) {
 		global.Logger.Warn("token生成失败"+err.Error(), zap.String("service", "gentoken"), zap.Int("port", global.CONFIG.Server.Port))
 		return
 	}
+
+	//todo 存储redis的值 根据userid
 	fmt.Println(token)
 	login.User.Token = token
 	//成功返回结果

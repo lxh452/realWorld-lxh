@@ -1,9 +1,10 @@
 package router
 
 import (
-	"github.com/gin-gonic/gin"
 	"realWorld/api"
 	"realWorld/middleware"
+
+	"github.com/gin-gonic/gin"
 )
 
 type ProfilesGroup struct {
