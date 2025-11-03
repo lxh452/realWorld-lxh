@@ -1,0 +1,4 @@
+{"level":"warn","ts":1762142081.112218,"msg":"注册失败用户已存在","service":"register","port":3000}
+{"level":"warn","ts":1762142087.2769802,"msg":"注册失败Error 1062 (23000): Duplicate entry 'test@example.com' for key 'users.uni_users_email'","service":"register","port":3000}
+{"level":"warn","ts":1762142424.692842,"msg":"注册失败用户已存在","service":"register","port":3000}
+{"level":"warn","ts":1762142509.8903413,"msg":"登录失败用户不存在","service":"login","port":3000}

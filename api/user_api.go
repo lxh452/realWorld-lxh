@@ -4,10 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/gin-gonic/gin"
-	"github.com/go-playground/validator/v10"
-	"github.com/redis/go-redis/v9"
-	"go.uber.org/zap"
 	"realWorld/global"
 	"realWorld/middleware"
 	"realWorld/model"
@@ -16,6 +12,11 @@ import (
 	"realWorld/service"
 	"realWorld/utils"
 	"time"
+
+	"github.com/gin-gonic/gin"
+	"github.com/go-playground/validator/v10"
+	"github.com/redis/go-redis/v9"
+	"go.uber.org/zap"
 )
 
 func UserLoginApi(c *gin.Context) {
@@ -99,17 +100,17 @@ func UserRegisterApi(c *gin.Context) {
 		Email:    register.User.Email,
 	}
 	fmt.Println(baseclaim)
-	genJwt := utils.NewJwt()
-	tokenstr := genJwt.CreateClaims(baseclaim)
+	//genJwt := utils.NewJwt()
+	//tokenstr := genJwt.CreateClaims(baseclaim)
 	//生成token
-	token, err := genJwt.GenerateToken(&tokenstr)
-	if err != nil {
-		resp.FailWithMessage("token生成错误", c)
-		//写入日志
-		global.Logger.Warn("token生成失败"+err.Error(), zap.String("service", "gentoken"), zap.Int("port", global.CONFIG.Server.Port))
-		return
-	}
-	register.User.Token = token
+	//token, err := genJwt.GenerateToken(&tokenstr)
+	//if err != nil {
+	//	resp.FailWithMessage("token生成错误", c)
+	//	//写入日志
+	//	global.Logger.Warn("token生成失败"+err.Error(), zap.String("service", "gentoken"), zap.Int("port", global.CONFIG.Server.Port))
+	//	return
+	//}
+	//register.User.Token = token
 	//成功返回结果
 	resp.OkWithData(register, c)
 }

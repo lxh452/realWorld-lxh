@@ -6,7 +6,7 @@ type UserResp struct {
 type UserModel struct {
 	Id       uint    `json:"-"`
 	Email    string  `json:"email"`
-	Token    string  `json:"token"`
+	Token    string  `json:"token,omitempty"`
 	Username string  `json:"username"`
 	Bio      string  `json:"bio"`
 	Image    *string `json:"image"`
